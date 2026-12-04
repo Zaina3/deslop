@@ -1,0 +1,18 @@
+name: ci
+on: [push, pull_request]
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        node: [18, 20, 22]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ matrix.node }}
+      - run: npm test
+      - name: the slop fixture must still trip every rule
+        run: node bin/deslop.js test/fixtures/slop-app --json --exit-zero | node -e "const j=JSON.parse(require('fs').readFileSync(0,'utf8'));if(Object.keys(j.byRule).length!==7)process.exit(1)"
+      - name: the clean fixture must stay clean
+        run: node bin/deslop.js test/fixtures/clean-app

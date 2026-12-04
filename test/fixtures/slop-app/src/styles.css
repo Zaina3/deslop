@@ -1,0 +1,6 @@
+body { font-family: 'Inter', sans-serif; background: #0b0b14; color: #fff; }
+.hero { background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); padding: 120px 24px; }
+.glass { background: rgba(255,255,255,0.08); backdrop-filter: blur(12px); border: 1px solid rgba(255,255,255,0.15); border-radius: 16px; }
+.nav { backdrop-filter: blur(8px); }
+.card2 { backdrop-filter: blur(20px); background: rgba(255,255,255,.05); }
+.callout { border-left: 4px solid #8b5cf6; background: #1a1a2e; border-radius: 8px; padding: 16px; }

@@ -1,0 +1,16 @@
+{
+  "name": "deslop",
+  "version": "0.1.0",
+  "description": "Find and remove the seven AI tells from your website or app: purple gradients, icon-box trios, left-border cards, em dashes, glass on everything, default Inter, empty badges.",
+  "type": "module",
+  "bin": { "deslop": "bin/deslop.js" },
+  "main": "src/index.js",
+  "files": ["bin", "src", "skill", "README.md", "LICENSE"],
+  "scripts": {
+    "test": "node --test test/",
+    "scan:fixture": "node bin/deslop.js test/fixtures/slop-app"
+  },
+  "engines": { "node": ">=18" },
+  "keywords": ["ai", "slop", "lint", "design", "frontend", "tailwind", "css"],
+  "license": "MIT"
+}
