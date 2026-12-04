@@ -5,7 +5,7 @@ Find and remove the seven AI tells from a website or app.
 Generated interfaces share a look. You can spot it in a second, and so can your visitors. `deslop` scans your project for the seven most common tells, points at the exact file and line, and fixes the mechanical ones for you.
 
 ```
-$ npx deslop ./my-app
+$ npx github:Zaina3/deslop ./my-app
 
 src/Hero.tsx
   12:25   purple-gradient   Tailwind gradient with from-purple-600
@@ -28,16 +28,16 @@ src/Hero.tsx
 | `default-inter` | Inter as the only typeface in the whole project | no, add a heading face |
 | `empty-badge` | Pills with no text, or filler like "New", "Introducing", "AI-powered" | yes, when the pill is on its own line |
 
-`npx deslop --list` prints the reasoning behind each one.
+`npx github:Zaina3/deslop --list` prints the reasoning behind each one.
 
 ## Use it
 
 ```bash
-npx deslop                 # scan the current folder
-npx deslop ./app --fix     # apply the safe fixes, then re-scan
-npx deslop --json          # for CI and tooling
-npx deslop --rules em-dash,empty-badge
-npx deslop --ignore legacy,vendor
+npx github:Zaina3/deslop                 # scan the current folder
+npx github:Zaina3/deslop ./app --fix     # apply the safe fixes, then re-scan
+npx github:Zaina3/deslop --json          # for CI and tooling
+npx github:Zaina3/deslop --rules em-dash,empty-badge
+npx github:Zaina3/deslop --ignore legacy,vendor
 ```
 
 Exit code is `1` when anything is found, `0` when clean, `2` for a usage error. Add `--exit-zero` to report without failing a build.
@@ -47,7 +47,7 @@ It reads HTML, CSS/SCSS, JSX/TSX, Vue, Svelte, Astro, MDX and plain JS/TS. It sk
 ### In CI
 
 ```yaml
-- run: npx deslop ./src
+- run: npx github:Zaina3/deslop ./src
 ```
 
 ### With Claude Code
