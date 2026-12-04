@@ -16,3 +16,9 @@ jobs:
         run: node bin/deslop.js test/fixtures/slop-app --json --exit-zero | node -e "const j=JSON.parse(require('fs').readFileSync(0,'utf8'));if(Object.keys(j.byRule).length!==7)process.exit(1)"
       - name: the clean fixture must stay clean
         run: node bin/deslop.js test/fixtures/clean-app
+      - name: README example, before page must trip all seven rules
+        run: node bin/deslop.js examples/before --json --exit-zero | node -e "const j=JSON.parse(require('fs').readFileSync(0,'utf8'));if(Object.keys(j.byRule).length!==7||j.count!==11)process.exit(1)"
+      - name: README example, after page must be clean
+        run: node bin/deslop.js examples/after
+      - name: the repo scans clean (own demo files are in .deslopignore)
+        run: node bin/deslop.js .

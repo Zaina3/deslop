@@ -4,17 +4,17 @@ Find and remove the seven AI tells from a website or app.
 
 Generated interfaces share a look. You can spot it in a second, and so can your visitors. `deslop` scans your project for the seven most common tells, points at the exact file and line, and fixes the mechanical ones for you.
 
-```
-$ npx github:Zaina3/deslop ./my-app
+![deslop output on the demo page: 11 findings across the seven rules](docs/terminal.png)
 
-src/Hero.tsx
-  12:25   purple-gradient   Tailwind gradient with from-purple-600
-  14:7    empty-badge       filler badge: "✨ New"  [fixable]
-  21:57   em-dash           em dash in text: "Simple pricing — for everyone"  [fixable]
-  24:39   left-border-card  border-l-4 on a card  [fixable]
+## Before and after
 
-4 AI tell(s) in 31 file(s).
-```
+The same page, scanned and then fixed. `--fix` removed 4 of the 11 tells on its own (the em dashes, the filler badge, the left-border stripe). The rest are design decisions, so the second version was redesigned by hand: one brand colour, a serif headline, a real number instead of three icon cards, no glass. It scans clean.
+
+| Before: 11 tells | After: 0 tells |
+| --- | --- |
+| ![A generated-looking landing page: purple gradient hero, sparkle badge, three icon cards, glass panels, Inter everywhere](docs/before.png) | ![The same product page redesigned: cream background, serif headline, one orange accent, a big stat and a plain list](docs/after.png) |
+
+Both pages are in [`examples/`](examples). Run `npx github:Zaina3/deslop examples/before` to reproduce the output above, and `examples/after` to see it pass.
 
 ## The seven tells
 
@@ -69,6 +69,14 @@ Real code is what shaped the rules. Modal scrims (`bg-black/80 backdrop-blur`) a
 ## Limits
 
 This is a heuristic linter, not a design critic. It reads source, so it cannot judge a rendered page, and it will miss a tell that is built from unusual markup. The `--fix` replacement for an em dash is a comma, which is sometimes a splice: read the diff. When it is wrong about your code, tell it to skip the folder with `.deslopignore`, or open an issue with the snippet.
+
+## Regenerating the images
+
+```bash
+node docs/render-terminal.mjs examples/before docs/terminal.html   # real output, rendered as a terminal window
+```
+
+The two page screenshots are headless Chrome captures of `examples/before` and `examples/after` at 1200px wide.
 
 ## Develop
 

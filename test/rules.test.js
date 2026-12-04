@@ -56,6 +56,9 @@ test('glass: needs blur plus a see-through light fill, three or more times', () 
   assert.equal(one({ 'a.css': g(3) }, 'glass-everything').length, 3);
   const tw = 'x = <><div className="bg-white/10 backdrop-blur-md"/><div className="md:backdrop-blur-lg bg-slate-100/50"/><div className="backdrop-blur border-white/20 bg-white/5"/></>';
   assert.equal(one({ 'a.tsx': tw }, 'glass-everything').length, 3);
+  // one glass class applied to several elements counts per element
+  assert.equal(one({ 'a.css': '.glass{background:rgba(255,255,255,.06);backdrop-filter:blur(14px)}', 'a.html': '<div class="glass"></div><div class="glass"></div><div class="glass"></div>' }, 'glass-everything').length, 1);
+  assert.equal(one({ 'a.css': '.glass{background:rgba(255,255,255,.06);backdrop-filter:blur(14px)}', 'a.html': '<div class="glass"></div>' }, 'glass-everything').length, 0);
   // modal scrims and near-opaque popovers are not glass
   const scrims = 'x = <><div className="fixed inset-0 bg-black/80 backdrop-blur-sm"/><div className="bg-card/95 backdrop-blur-xl"/><div className="bg-black/40 backdrop-blur-sm"/><div className="backdrop-blur"/></>';
   assert.equal(one({ 'a.tsx': scrims }, 'glass-everything').length, 0);

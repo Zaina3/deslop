@@ -11,6 +11,15 @@ function rewrite(text, idx) {
   return { start: idx, end: idx + 1, text: ', ' };
 }
 
+// A readable excerpt around the dash: no half-cut tags, no markup.
+function snippet(line, col) {
+  const from = Math.max(0, col - 30), to = col + 31;
+  let part = line.slice(from, to).replace(/^[^<]*>/, '').replace(/<[^>]*$/, '').replace(/<[^>]*>/g, '').replace(/\s+/g, ' ');
+  if (from > 0) part = part.replace(/^\S*\s/, '');          // drop a word cut at the left edge
+  if (to < line.length) part = part.replace(/\s\S*$/, '');   // and at the right edge
+  return part.trim();
+}
+
 export default {
   id: 'em-dash',
   title: 'Em dash in copy',
@@ -36,7 +45,7 @@ export default {
       if (/\bconsole\.(?:log|warn|error|info|debug)\(/.test(line)) continue; // developer logs, not copy
       // a lone dash is the "no value" placeholder in tables and stats: "—", '—', >—<
       if (/^["'`>]$/.test(text[i - 1] || '') && /^["'`<]$/.test(text[i + 1] || '')) continue;
-      out.push({ ...posToLineCol(starts, i), message: `em dash in text: "${line.slice(Math.max(0, col - 22), col + 23).trim()}"`, fix: rewrite(text, i) });
+      out.push({ ...posToLineCol(starts, i), message: `em dash in text: "${snippet(line, col)}"`, fix: rewrite(text, i) });
     }
     return out;
   },

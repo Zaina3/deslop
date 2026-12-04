@@ -51,7 +51,7 @@ for (const f of findings) byRule[f.rule] = (byRule[f.rule] || 0) + 1;
 if (flag('--json')) {
   console.log(JSON.stringify({ root, files: result.files, count: findings.length, byRule, fixed: fixed?.applied ?? 0, findings: findings.map(({ abs, fix, ...f }) => ({ ...f, fixable: !!fix })) }, null, 2));
 } else {
-  const tty = process.stdout.isTTY;
+  const tty = process.stdout.isTTY || process.env.FORCE_COLOR;
   const c = (n, s) => (tty ? `\x1b[${n}m${s}\x1b[0m` : s);
   const meta = Object.fromEntries(RULES.map((r) => [r.id, r]));
   let current = '';
